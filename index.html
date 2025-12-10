@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIS 2113 Exam 4 Study Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0d0d1f 100%);
+      font-family: 'Outfit', sans-serif;
+      color: #e8e8f0;
+      padding: 24px;
+    }
+    
+    .container { max-width: 800px; margin: 0 auto; }
+    
+    /* Header */
+    .header { text-align: center; margin-bottom: 32px; }
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a855f7 0%, #3b82f6 50%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+    .header p {
+      color: #8888aa;
+      margin-top: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+    }
+    
+    /* Buttons */
+    .btn {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+      color: white;
+      font-weight: 500;
+    }
+    .btn-primary:hover { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #a0a0c0;
+    }
+    .btn-success {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #22c55e;
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: white;
+      font-weight: 500;
+    }
+    .btn-large { padding: 20px 40px; font-size: 1.1rem; font-weight: 600; min-width: 200px; border-radius: 16px; }
+    
+    /* Back button */
+    .back-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #a0a0c0;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 24px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .back-btn.visible { display: inline-block; }
+    
+    /* Home Screen */
+    .mode-buttons { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; justify-content: center; }
+    
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .topic-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .topic-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .topic-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .topic-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+    .topic-card .meta { display: flex; justify-content: space-between; align-items: center; }
+    .topic-card .count { color: #8888aa; font-size: 0.9rem; }
+    .topic-card .weight {
+      background: rgba(168, 85, 247, 0.2);
+      color: #a855f7;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-family: 'Space Mono', monospace;
+    }
+    
+    .exam-info {
+      margin-top: 32px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .exam-info h3 { margin-bottom: 16px; font-size: 1rem; font-weight: 600; color: #a0a0c0; }
+    .exam-info .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .exam-info .grid span { color: #666; }
+    
+    /* Category Filter */
+    .category-filter { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center; }
+    .filter-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #8888aa;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: rgba(168, 85, 247, 0.3);
+      border-color: #a855f7;
+      color: #a855f7;
+    }
+    
+    /* Progress Bar */
+    .progress-container { margin-bottom: 24px; }
+    .progress-text { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem; color: #8888aa; }
+    .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+    .progress-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+    .progress-fill.purple { background: linear-gradient(90deg, #a855f7, #3b82f6); }
+    .progress-fill.blue { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    
+    /* Flashcard */
+    .card-container { perspective: 1000px; height: 320px; cursor: pointer; margin-bottom: 24px; }
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card.flipped { transform: rotateY(180deg); }
+    .card-face {
+      backface-visibility: hidden;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      border-radius: 24px;
+      text-align: center;
+    }
+    .card-front {
+      background: linear-gradient(145deg, rgba(30,30,60,0.9) 0%, rgba(20,20,40,0.9) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      animation: pulse 3s infinite;
+    }
+    .card-back {
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.4) 0%, rgba(30, 58, 138, 0.4) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      transform: rotateY(180deg);
+    }
+    .card-label { font-size: 0.8rem; margin-bottom: 16px; font-family: 'Space Mono', monospace; }
+    .card-front .card-label { color: #a855f7; }
+    .card-back .card-label { color: #3b82f6; }
+    .card-text { font-size: 1.2rem; line-height: 1.6; font-weight: 500; }
+    .card-hint { margin-top: 24px; font-size: 0.8rem; color: #666; }
+    
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+    }
+    
+    .card-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    
+    /* Quiz */
+    .quiz-question {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .quiz-question p { font-size: 1.25rem; line-height: 1.6; font-weight: 500; }
+    
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .quiz-option {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e8e8f0;
+      padding: 16px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      text-align: left;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover:not(.disabled) { background: rgba(255,255,255,0.06); }
+    .quiz-option.correct { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #22c55e; }
+    .quiz-option.incorrect { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #ef4444; }
+    .quiz-option.disabled { cursor: default; opacity: 0.5; }
+    .quiz-option.disabled.correct, .quiz-option.disabled.incorrect { opacity: 1; }
+    .quiz-option .letter { font-family: 'Space Mono', monospace; margin-right: 12px; opacity: 0.6; }
+    
+    .quiz-score { color: #22c55e; font-family: 'Space Mono', monospace; }
+    
+    .quiz-result {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+    }
+    .quiz-result .emoji { font-size: 3rem; margin-bottom: 16px; }
+    .quiz-result h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .quiz-result .score-text { color: #8888aa; margin-bottom: 24px; font-size: 1.2rem; }
+    .quiz-result .score-text span { color: #a855f7; font-weight: 600; }
+    
+    .next-container { text-align: center; }
+    
+    /* Screens */
+    .screen { display: none; }
+    .screen.active { display: block; }
+    
+    /* Section title */
+    .section-title { font-size: 1.2rem; font-weight: 500; margin-bottom: 16px; color: #c0c0d0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>MIS 2113 • Exam 4</h1>
+      <p>Module IV: Protect Data</p>
+    </div>
+    
+    <!-- Back Button -->
+    <button class="back-btn" id="backBtn" onclick="goHome()">← Back</button>
+    
+    <!-- Home Screen -->
+    <div class="screen active" id="homeScreen">
+      <div class="mode-buttons">
+        <button class="btn btn-primary btn-large" onclick="startCards()">📚 Flashcards</button>
+        <button class="btn btn-blue btn-large" onclick="startQuiz()">🎯 Quiz Mode</button>
+      </div>
+      
+      <h2 class="section-title">Study by Topic</h2>
+      <div class="topics-grid">
+        <div class="topic-card" onclick="startCards('hardware')">
+          <div class="icon">🖥️</div>
+          <h3>Computer Hardware & Software</h3>
+          <div class="meta">
+            <span class="count">21 cards</span>
+            <span class="weight">16%</span>
+          </div>
+        </div>
+        <div class="topic-card" onclick="startCards('offense')">
+          <div class="icon">⚔️</div>
+          <h3>Cybersecurity Offense</h3>
+          <div class="meta">
+            <span class="count">24 cards</span>
+            <span class="weight">27%</span>
+          </div>
+        </div>
+        <div class="topic-card" onclick="startCards('defense')">
+          <div class="icon">🛡️</div>
+          <h3>Cybersecurity Defense</h3>
+          <div class="meta">
+            <span class="count">9 cards</span>
+            <span class="weight">27%</span>
+          </div>
+        </div>
+        <div class="topic-card" onclick="startCards('privacy')">
+          <div class="icon">🔒</div>
+          <h3>Personal Privacy</h3>
+          <div class="meta">
+            <span class="count">8 cards</span>
+            <span class="weight">10%</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="exam-info">
+        <h3>📋 Exam Details</h3>
+        <div class="grid">
+          <div><span>Time:</span> 75 minutes</div>
+          <div><span>Questions:</span> 25-30</div>
+          <div><span>Points:</span> 100 (15%)</div>
+          <div><span>Format:</span> MC, T/F, Matching</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Cards Screen -->
+    <div class="screen" id="cardsScreen">
+      <div class="category-filter" id="categoryFilter"></div>
+      
+      <div class="progress-container">
+        <div class="progress-text">
+          <span id="cardProgress">Card 1 of 62</span>
+          <span id="cardPercent">0% complete</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill purple" id="cardProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="card-container" onclick="flipCard()">
+        <div class="card" id="flashcard">
+          <div class="card-face card-front">
+            <div>
+              <div class="card-label">QUESTION</div>
+              <p class="card-text" id="cardQuestion"></p>
+              <div class="card-hint">tap to flip</div>
+            </div>
+          </div>
+          <div class="card-face card-back">
+            <div>
+              <div class="card-label">ANSWER</div>
+              <p class="card-text" id="cardAnswer"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-controls">
+        <button class="btn btn-secondary" onclick="prevCard()">← Previous</button>
+        <button class="btn btn-success" onclick="nextCard()">✓ Got it</button>
+        <button class="btn btn-primary" onclick="nextCard()">Next →</button>
+      </div>
+    </div>
+    
+    <!-- Quiz Screen -->
+    <div class="screen" id="quizScreen">
+      <div class="progress-container">
+        <div class="progress-text">
+          <span id="quizProgress">Question 1 of 20</span>
+          <span class="quiz-score" id="quizScore">Score: 0/0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill blue" id="quizProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <div class="quiz-question">
+        <p id="quizQuestion"></p>
+      </div>
+      
+      <div class="quiz-options" id="quizOptions"></div>
+      
+      <div class="next-container" id="nextContainer" style="display: none;">
+        <button class="btn btn-blue" id="nextQuizBtn" onclick="nextQuizQuestion()">Next Question →</button>
+      </div>
+      
+      <div class="quiz-result" id="quizResult" style="display: none;">
+        <div class="emoji" id="resultEmoji">🎉</div>
+        <h2>Quiz Complete!</h2>
+        <p class="score-text">You scored <span id="finalScore">0/20</span> (<span id="finalPercent">0</span>%)</p>
+        <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Study Data
+    const studyData = {
+      hardware: {
+        title: "Hardware",
+        icon: "🖥️",
+        cards: [
+          { q: "What are the 4 basic functions of how computers work?", a: "Input → Process → Output → Storage" },
+          { q: "What is the Computer Stack (top to bottom)?", a: "User → Application → Operating System → Hardware" },
+          { q: "What component is like a 'Waiter' - allows components to talk to each other?", a: "System Bus" },
+          { q: "What is Bus Speed measured in?", a: "Megahertz (MHz) - typical value ~100 MHz" },
+          { q: "What component is like a 'Head Chef' - executes instructions?", a: "CPU (Central Processing Unit)" },
+          { q: "What is CPU Speed measured in?", a: "Gigahertz (GHz) - typical laptops: 2.3-2.9 GHz" },
+          { q: "What component is like a 'Kitchen' - houses/connects all components?", a: "Motherboard" },
+          { q: "What component is like a 'Spice Rack' - very small, very fast storage for frequently used instructions?", a: "Cache (~4MB, located on CPU)" },
+          { q: "What are the 3 levels of cache (fastest to slowest)?", a: "L1 (smallest/fastest, 100x faster than RAM) → L2 (25x faster than RAM) → L3 (largest, look for higher L3 when buying)" },
+          { q: "What component is like a 'Refrigerator' - stores things currently being used?", a: "RAM (Random Access Memory) - loses data when power is off!" },
+          { q: "What is the minimum recommended RAM?", a: "8 GB minimum" },
+          { q: "What component is like a 'Warehouse' - lots of space, survives power loss?", a: "Secondary Storage (Hard Drive/SSD)" },
+          { q: "What are the 3 types of secondary storage (slowest to fastest)?", a: "Spinning Disk (Hard Drive) → Solid State Drive (SSD) → Flash Storage" },
+          { q: "What is the difference between HDD and SSD?", a: "HDD: Slower, Larger capacity, Cheaper | SSD: Faster, Smaller capacity, More expensive" },
+          { q: "What is Binary?", a: "All content stored/processed by computers as 1's and 0's" },
+          { q: "What is a byte?", a: "8 bits (can store one character like the letter 'f')" },
+          { q: "What are the storage sizes in order?", a: "bit → byte (8 bits) → KB (1000 bytes) → MB → GB → TB → PB → EB" },
+          { q: "What are the two types of software in the computer stack?", a: "Operating System (Windows, macOS, Linux) and Applications (programs like Word, games, browsers)" },
+          { q: "What is the typical Ethernet connection speed?", a: "10/100/1000 Mbps" },
+          { q: "Which wireless frequency is faster vs. which travels further?", a: "Higher bands (5GHz) = faster | Lower bands (2.4GHz) = travel further" },
+          { q: "In the client-server model, what does the flow look like?", a: "Client → Router → Server (with Database/Web App) → Response back" }
+        ]
+      },
+      offense: {
+        title: "Offense",
+        icon: "⚔️",
+        cards: [
+          { q: "What are the 4 types of Cyber Actors (offense)?", a: "Cybercriminals, Insiders (malicious & non-malicious), Hacktivists, Nation-States" },
+          { q: "What motivates Cybercriminals?", a: "Money - they're after anything they can sell (credit cards, personal data, W-2s)" },
+          { q: "What are the two types of Insiders?", a: "Malicious (intentional harm, like Snowden) and Non-malicious (accidents, weak passwords, human error)" },
+          { q: "What is a Malicious Insider example?", a: "Edward Snowden - accessed secret NSA documents by assuming electronic identities of officials" },
+          { q: "What are examples of Non-malicious Insider threats?", a: "Accidental disclosure, human error, weak passwords, oversharing on social media, lack of awareness" },
+          { q: "Who are Hacktivists?", a: "Activists who hack for political/social causes (e.g., Anonymous)" },
+          { q: "What is an example of a Hacktivist attack?", a: "Playing AC/DC's 'Thunderstruck' on Iranian nuclear facility computers" },
+          { q: "What are Nation-State cyber actors?", a: "Government-sponsored hackers (the 'Seven Sisters of Cyberwarfare')" },
+          { q: "What is an APT (Advanced Persistent Threat)?", a: "Stealthy, continuous hacking processes targeting a SPECIFIC entity - targeted attacks" },
+          { q: "What is STUXNET?", a: "A cyberweapon that can destroy physical property (targeted Iranian nuclear centrifuges)" },
+          { q: "What is Phishing?", a: "Fake but real-looking emails to steal information" },
+          { q: "What is SMiShing?", a: "Phishing via TEXT MESSAGES (SMS + phishing)" },
+          { q: "What is Social Engineering?", a: "Obtaining confidential information by manipulating and/or deceiving people" },
+          { q: "What is Malware/Virus?", a: "Malicious software that infects computers when you click bad links or run malicious programs" },
+          { q: "What is Ransomware?", a: "Malware that encrypts your files and demands payment to unlock them" },
+          { q: "What is a Keylogger?", a: "Software that records everything you type (passwords, credit cards, messages)" },
+          { q: "What is a Rubber Ducky?", a: "A USB device that looks like a flash drive but injects malicious keystrokes" },
+          { q: "Why are passwords in high demand on the dark web?", a: "Data is hacker currency - can be sold for profit" },
+          { q: "What laws does the US have to stop insiders?", a: "Espionage Act and Computer Fraud and Abuse Act" },
+          { q: "University scenario: Group steals data to sell on dark web. Which actor?", a: "Cybercriminal" },
+          { q: "University scenario: Employee accidentally shares data via misconfigured platform. Which actor?", a: "Insider (non-malicious)" },
+          { q: "University scenario: Group defaces website to protest policies. Which actor?", a: "Hacktivist" },
+          { q: "University scenario: Foreign government steals research data. Which actor?", a: "Nation-State" },
+          { q: "University scenario: IT admin leaks emails after denied leave. Which actor?", a: "Insider (malicious)" }
+        ]
+      },
+      defense: {
+        title: "Defense",
+        icon: "🛡️",
+        cards: [
+          { q: "What is the hierarchy of cybersecurity? (What we want → How we do it)", a: "Strategy (what we want to get done) → Tactics (how we go about it)" },
+          { q: "Which defensive tactics SPAN ALL other tactics?", a: "Compliance and DevSecOps" },
+          { q: "What is Compliance in cybersecurity?", a: "Following regulations, standards, and policies across all security activities" },
+          { q: "What is DevSecOps?", a: "Integrating security into the development process from the start (Development + Security + Operations)" },
+          { q: "What is IAM (Identity & Access Management)?", a: "Controlling who can access what in a system" },
+          { q: "What is Vulnerability Management?", a: "Identifying, evaluating, and addressing security weaknesses" },
+          { q: "What is Crisis Planning?", a: "Preparing response procedures for security incidents" },
+          { q: "What is Automation in cybersecurity?", a: "Using technology to automatically detect and respond to threats" },
+          { q: "What are the Cybersecurity First Principles?", a: "Foundational concepts that guide all security decisions and implementations" }
+        ]
+      },
+      privacy: {
+        title: "Privacy",
+        icon: "🔒",
+        cards: [
+          { q: "What is Privacy?", a: "The right to be left alone and to be free of unreasonable personal intrusions" },
+          { q: "What is Information Privacy?", a: "The right to determine when and to what extent information about you can be gathered and/or communicated to others" },
+          { q: "Is privacy an absolute right according to US case law?", a: "NO - privacy must be balanced against the needs of society. The public's right to know can supersede individual privacy." },
+          { q: "What are Cookies?", a: "Little text files stored on your computer that allow websites to remember you" },
+          { q: "Why do people willingly disclose private information?", a: "Convenience, Monetary incentive (discounts), Connection, Irrationality" },
+          { q: "How does targeted advertising work?", a: "Companies use cookies to track your browsing, purchases, and social media to show relevant ads" },
+          { q: "What are ways to protect your privacy online?", a: "Opt out, think carefully about social media posts, lock down privacy settings, install ad-blockers" },
+          { q: "What is concerning about DNA records?", a: "Questions about who owns your DNA data and how it can be used" }
+        ]
+      }
+    };
+
+    const quizQuestions = [
+      { q: "Which computer component is like a waiter and allows components to talk to one another?", options: ["RAM", "System Bus", "CPU", "Comm Chip"], answer: 1 },
+      { q: "Which cyber actor can unknowingly provide sensitive information?", options: ["Cybercriminal", "Activists", "Insiders", "Nation-State"], answer: 2 },
+      { q: "Which attack weapon uses fake though often real looking information and is delivered via email?", options: ["USB Injection", "Phishing", "Virus", "Social Engineering"], answer: 1 },
+      { q: "What is the minimum recommended RAM for a laptop?", options: ["4 GB", "8 GB", "16 GB", "32 GB"], answer: 1 },
+      { q: "Which type of storage is the fastest?", options: ["Hard Drive (HDD)", "Solid State Drive (SSD)", "Flash Storage", "All are equal"], answer: 2 },
+      { q: "What does SMiShing use to phish information?", options: ["Email", "Phone calls", "Text messages", "Social media"], answer: 2 },
+      { q: "What is STUXNET notable for?", options: ["First ransomware", "Can destroy physical property", "Largest data breach", "First virus"], answer: 1 },
+      { q: "Which cache level is the fastest?", options: ["L1", "L2", "L3", "All equal"], answer: 0 },
+      { q: "What are the two defensive tactics that span ALL other tactics?", options: ["IAM and Automation", "Compliance and DevSecOps", "Crisis Planning and Vulnerability Management", "Automation and Compliance"], answer: 1 },
+      { q: "A group defaces a university website to protest policies. Which cyber actor?", options: ["Cybercriminal", "Insider", "Hacktivist", "Nation-State"], answer: 2 },
+      { q: "What is the computer stack order from top to bottom?", options: ["Hardware → OS → App → User", "User → App → OS → Hardware", "App → User → Hardware → OS", "OS → Hardware → User → App"], answer: 1 },
+      { q: "Edward Snowden is an example of what type of cyber actor?", options: ["Cybercriminal", "Malicious Insider", "Hacktivist", "Non-malicious Insider"], answer: 1 },
+      { q: "What motivates cybercriminals?", options: ["Political causes", "Money/profit", "Revenge", "Fun"], answer: 1 },
+      { q: "What is Information Privacy?", options: ["The right to be left alone", "The right to determine when info about you can be gathered", "The right to delete your data", "The right to anonymity"], answer: 1 },
+      { q: "What are cookies?", options: ["Tracking pixels", "Text files that remember you", "Encrypted passwords", "Browser extensions"], answer: 1 },
+      { q: "Which component is like a refrigerator - stores things currently being used?", options: ["Cache", "RAM", "SSD", "CPU"], answer: 1 },
+      { q: "Which wireless frequency travels further?", options: ["5GHz", "2.4GHz", "Both equal", "Neither - wired only"], answer: 1 },
+      { q: "What is a keylogger?", options: ["Password manager", "Records everything you type", "Encrypts files", "Blocks malware"], answer: 1 },
+      { q: "An employee accidentally shares data via misconfigured settings. Which actor?", options: ["Cybercriminal", "Non-malicious Insider", "Hacktivist", "Malicious Insider"], answer: 1 },
+      { q: "What is an APT?", options: ["A type of malware", "Automated Protection Tool", "Advanced Persistent Threat - targeted attacks", "Anti-Phishing Technology"], answer: 2 }
+    ];
+
+    // State
+    let currentScreen = 'home';
+    let currentCategory = null;
+    let currentCards = [];
+    let cardIndex = 0;
+    let isFlipped = false;
+    let shuffledQuiz = [];
+    let quizIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    // Get all cards
+    function getAllCards(category = null) {
+      if (category) {
+        return studyData[category].cards;
+      }
+      return Object.values(studyData).flatMap(c => c.cards);
+    }
+
+    // Navigation
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      document.getElementById('backBtn').classList.toggle('visible', screenId !== 'homeScreen');
+      currentScreen = screenId;
+    }
+
+    function goHome() {
+      showScreen('homeScreen');
+      currentCategory = null;
+      cardIndex = 0;
+      isFlipped = false;
+    }
+
+    // Flashcards
+    function startCards(category = null) {
+      currentCategory = category;
+      currentCards = getAllCards(category);
+      cardIndex = 0;
+      isFlipped = false;
+      
+      renderCategoryFilter();
+      updateCard();
+      showScreen('cardsScreen');
+    }
+
+    function renderCategoryFilter() {
+      const filter = document.getElementById('categoryFilter');
+      let html = `<button class="filter-btn ${!currentCategory ? 'active' : ''}" onclick="filterCards(null)">All Topics</button>`;
+      
+      Object.entries(studyData).forEach(([key, data]) => {
+        html += `<button class="filter-btn ${currentCategory === key ? 'active' : ''}" onclick="filterCards('${key}')">${data.icon} ${data.title}</button>`;
+      });
+      
+      filter.innerHTML = html;
+    }
+
+    function filterCards(category) {
+      currentCategory = category;
+      currentCards = getAllCards(category);
+      cardIndex = 0;
+      isFlipped = false;
+      renderCategoryFilter();
+      updateCard();
+    }
+
+    function updateCard() {
+      const card = currentCards[cardIndex];
+      document.getElementById('cardQuestion').textContent = card.q;
+      document.getElementById('cardAnswer').textContent = card.a;
+      document.getElementById('flashcard').classList.remove('flipped');
+      isFlipped = false;
+      
+      const progress = ((cardIndex + 1) / currentCards.length) * 100;
+      document.getElementById('cardProgress').textContent = `Card ${cardIndex + 1} of ${currentCards.length}`;
+      document.getElementById('cardPercent').textContent = `${Math.round(progress)}% complete`;
+      document.getElementById('cardProgressBar').style.width = `${progress}%`;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+    }
+
+    function nextCard() {
+      cardIndex = (cardIndex + 1) % currentCards.length;
+      document.getElementById('flashcard').classList.remove('flipped');
+      setTimeout(updateCard, 150);
+    }
+
+    function prevCard() {
+      cardIndex = (cardIndex - 1 + currentCards.length) % currentCards.length;
+      document.getElementById('flashcard').classList.remove('flipped');
+      setTimeout(updateCard, 150);
+    }
+
+    // Quiz
+    function startQuiz() {
+      shuffledQuiz = [...quizQuestions].sort(() => Math.random() - 0.5);
+      quizIndex = 0;
+      score = 0;
+      answered = false;
+      
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizOptions').style.display = 'flex';
+      document.getElementById('nextContainer').style.display = 'none';
+      
+      updateQuiz();
+      showScreen('quizScreen');
+    }
+
+    function updateQuiz() {
+      const q = shuffledQuiz[quizIndex];
+      document.getElementById('quizQuestion').textContent = q.q;
+      
+      const progress = ((quizIndex + 1) / shuffledQuiz.length) * 100;
+      document.getElementById('quizProgress').textContent = `Question ${quizIndex + 1} of ${shuffledQuiz.length}`;
+      document.getElementById('quizScore').textContent = `Score: ${score}/${quizIndex}`;
+      document.getElementById('quizProgressBar').style.width = `${progress}%`;
+      
+      let optionsHtml = '';
+      q.options.forEach((opt, idx) => {
+        optionsHtml += `<button class="quiz-option" onclick="selectAnswer(${idx})"><span class="letter">${String.fromCharCode(65 + idx)}.</span>${opt}</button>`;
+      });
+      document.getElementById('quizOptions').innerHTML = optionsHtml;
+    }
+
+    function selectAnswer(idx) {
+      if (answered) return;
+      answered = true;
+      
+      const q = shuffledQuiz[quizIndex];
+      const options = document.querySelectorAll('.quiz-option');
+      
+      options.forEach((opt, i) => {
+        opt.classList.add('disabled');
+        if (i === q.answer) {
+          opt.classList.add('correct');
+        } else if (i === idx && idx !== q.answer) {
+          opt.classList.add('incorrect');
+        }
+      });
+      
+      if (idx === q.answer) {
+        score++;
+      }
+      
+      document.getElementById('quizScore').textContent = `Score: ${score}/${quizIndex + 1}`;
+      
+      if (quizIndex < shuffledQuiz.length - 1) {
+        document.getElementById('nextContainer').style.display = 'block';
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      answered = false;
+      document.getElementById('nextContainer').style.display = 'none';
+      updateQuiz();
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizOptions').style.display = 'none';
+      document.getElementById('nextContainer').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'block';
+      
+      const percent = Math.round((score / shuffledQuiz.length) * 100);
+      document.getElementById('finalScore').textContent = `${score}/${shuffledQuiz.length}`;
+      document.getElementById('finalPercent').textContent = percent;
+      
+      let emoji = '📚';
+      if (percent >= 80) emoji = '🎉';
+      else if (percent >= 60) emoji = '👍';
+      document.getElementById('resultEmoji').textContent = emoji;
+    }
+  </script>
+</body>
+</html>
